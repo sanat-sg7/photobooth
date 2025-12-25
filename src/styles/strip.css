@@ -1,0 +1,121 @@
+.strip-page {
+  width: 100vw;
+  height: 100vh;
+  background: radial-gradient(circle at top, #fffaf3, #efe6da);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Georgia", serif;
+  overflow: hidden; /* 🚫 no scroll */
+}
+
+/* MAIN WRAPPER */
+.strip-container {
+  display: flex;
+  gap: 48px;
+  align-items: center;
+}
+
+.photo-strip {
+  width: 210px; /* slightly slimmer */
+  background: #faf7f2;
+  border-radius: 18px;
+  padding: 12px 12px 16px;
+  box-shadow:
+    0 22px 48px rgba(0,0,0,0.25),
+    inset 0 0 22px rgba(0,0,0,0.05);
+  position: relative;
+}
+
+
+/* EACH PHOTO — SHRUNK BUT SAME RATIO */
+.photo-frame {
+  width: 100%;
+  height: 145px; /* ⬅️ reduced from 200 */
+  background: #000;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* STRIP FOOTER */
+.strip-footer {
+  margin-top: 10px;
+  text-align: center;
+  font-family: "Dancing Script", cursive;
+  font-size: 1.05rem;
+  color: #355f55;
+  opacity: 0.9;
+}
+
+/* ACTION BUTTONS */
+.strip-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.strip-actions button {
+  padding: 12px 32px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  background: #b33f3f;
+  color: #f7f1e7;
+  border: 2px solid #f0c74d;
+  border-radius: 18px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+}
+
+.strip-actions button:hover {
+  transform: scale(1.06);
+}
+
+.strip-actions .secondary {
+  background: #355f55;
+  color: #f7f1e7;
+  border: 2px solid #f0c74d;
+  box-shadow: none;
+}
+
+.timestamp {
+  position: relative;
+  margin-top: 8px;
+  text-align: center;
+
+  font-family: "Courier New", monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.6px;
+
+  color: #2f2f2f;
+  opacity: 0.75;
+
+  /* Ink feel */
+  filter: blur(0.15px);
+}
+
+/* Ink bleed ghost */
+.timestamp::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%) translateY(0.6px);
+
+  color: #000;
+  opacity: 0.12;
+  filter: blur(0.8px);
+
+  pointer-events: none;
+}
+
+
+
